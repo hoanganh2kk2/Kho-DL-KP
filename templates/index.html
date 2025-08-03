@@ -1,0 +1,121 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Phân Tích Hành Vi Mua Hàng</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+        padding-top: 40px;
+      }
+      .container {
+        max-width: 900px;
+      }
+      .result-card {
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 30px;
+      }
+      img.chart {
+        width: 100%;
+        max-height: 400px;
+        object-fit: contain;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+      h1,
+      h2 {
+        color: #0d6efd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="mb-4 text-center">Phân Tích Hành Vi Mua Hàng</h1>
+
+      <form method="POST" class="row g-3 result-card">
+        <div class="col-md-6">
+          <label for="sanpham" class="form-label">Nhập sản phẩm đã mua</label>
+          <input
+            type="text"
+            name="sanpham"
+            id="sanpham"
+            class="form-control"
+            placeholder="Ví dụ: Banana"
+          />
+        </div>
+        <div class="col-md-6">
+          <label for="userid" class="form-label">Nhập mã người dùng</label>
+          <input
+            type="text"
+            name="userid"
+            id="userid"
+            class="form-control"
+            placeholder="Ví dụ: 123456"
+          />
+        </div>
+        <div class="col-12 text-center">
+          <button type="submit" class="btn btn-primary mt-3">Phân tích</button>
+        </div>
+      </form>
+
+      {% if sp and goi_y %}
+      <div class="result-card">
+        <h2>🔍 Gợi ý sản phẩm mua kèm cho: <em>{{ sp }}</em></h2>
+        <ul>
+          {% for item in goi_y %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %} {% if uid %}
+      <div class="result-card">
+        <h2>👤 Cụm người dùng</h2>
+        <p>
+          {% if cum == "Không tìm thấy" %} Không tìm thấy người dùng có ID {{
+          uid }}. {% elif cum == 0 %} Người dùng
+          <strong>{{ uid }}</strong> thuộc <strong>cụm số {{ cum }}</strong>. –
+          Thuộc nhóm khách hàng mua nhiều thực phẩm organic (rau, trái cây). {%
+          elif cum == 1 %} Người dùng <strong>{{ uid }}</strong> thuộc
+          <strong>cụm số {{ cum }}</strong>. – Thuộc nhóm khách hàng mua chủ yếu
+          đồ đông lạnh và ăn nhanh. {% elif cum == 2 %} Người dùng
+          <strong>{{ uid }}</strong> thuộc <strong>cụm số {{ cum }}</strong>. –
+          Thuộc nhóm khách hàng mua đa dạng sản phẩm, mua đều nhiều loại. {%
+          elif cum == 3 %} Người dùng <strong>{{ uid }}</strong> thuộc
+          <strong>cụm số {{ cum }}</strong>. – Thuộc nhóm khách hàng mới hoặc
+          mua ít sản phẩm. {% else %} Người dùng
+          <strong>{{ uid }}</strong> thuộc <strong>cụm số {{ cum }}</strong>. –
+          Không rõ nhóm hành vi. {% endif %}
+        </p>
+      </div>
+
+      {% endif %}
+
+      <div class="result-card">
+        <h2>📊 Biểu đồ phân tích</h2>
+        <img
+          src="{{ url_for('static', filename='elbow_chart.png') }}"
+          alt="Elbow Chart"
+          class="chart"
+        />
+        <img
+          src="{{ url_for('static', filename='cluster_barplot.png') }}"
+          alt="Barplot"
+          class="chart"
+        />
+        <img
+          src="{{ url_for('static', filename='heatmap_top20.png') }}"
+          alt="Heatmap"
+          class="chart"
+        />
+      </div>
+    </div>
+  </body>
+</html>
